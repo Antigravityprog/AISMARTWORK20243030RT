@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MY SPACE</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#09090f;color:#f5f3ff;font-family:Arial,"Noto Sans KR",sans-serif;line-height:1.7}
+nav{position:sticky;top:0;z-index:5;background:#0c0b13ee;backdrop-filter:blur(15px);border-bottom:1px solid #292638;padding:17px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:900}
+.purple{color:#a78bfa}
+button,select{background:#211b30;color:white;border:1px solid #55416f;border-radius:9px;padding:10px 14px;cursor:pointer}
+button:hover{background:#6d48a8}
+.hero{min-height:75vh;display:flex;align-items:center;padding:90px 12%;background:radial-gradient(ellipse at 80% 40%,#38234f,transparent 55%)}
+.tag{color:#c4a9ff;border:1px solid #7051a5;border-radius:30px;padding:6px 14px;font-size:12px;letter-spacing:2px}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.2;margin:25px 0}
+p{color:#aaa6ba}
+section{padding:75px 12%}
+h2{font-size:32px;margin-bottom:25px}
+.panel{background:#14131e;border:1px solid #302a40;border-radius:17px;padding:28px;margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+.card{background:#191725;border:1px solid #302a40;border-radius:13px;padding:22px}
+.upload{border:2px dashed #7051a5;border-radius:15px;padding:35px;text-align:center;cursor:pointer;background:#171422}
+.upload:hover{background:#211a31}
+input[type=file]{display:none}
+.file{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#211d2b;padding:13px;border-radius:10px;margin-top:12px;overflow-wrap:anywhere}
+.file a{color:#c4a9ff}
+.file img{max-width:75px;max-height:65px;object-fit:cover;border-radius:6px}
+.small{font-size:12px;color:#888398}
+footer{text-align:center;padding:30px;color:#777386;border-top:1px solid #292638}
+#status{margin-top:12px;color:#c4a9ff;font-size:13px}
+input[type=text]{background:#211d2b;color:white;border:1px solid #55416f;padding:12px;border-radius:8px;width:100%;margin:8px 0}
+@media(max-width:600px){section{padding:55px 6%}.hero{padding:80px 7%}nav{padding:15px 5%}h1{font-size:43px}}
+</style>
+</head>
+<body>
+
+<nav>
+ <div class="logo">MY<span class="purple">.</span>SPACE</div>
+ <div style="display:flex;gap:8px;align-items:center">
+  <select id="language" onchange="changeLanguage()">
+   <option value="ko">🇰🇷 한국어</option>
+   <option value="en">🇺🇸 English</option>
+  </select>
+ </div>
+</nav>
+
+<header class="hero">
+ <div>
+  <span class="tag" data-i="welcome">WELCOME TO MY WORLD</span>
+  <h1><span data-i="hello">안녕하세요,</span><br><span class="purple" id="heroName">나를 소개합니다.</span></h1>
+  <p id="heroIntro">새로운 도전을 좋아하고 끊임없이 배우며 성장하는 사람입니다.</p>
+  <br><a href="#about"><button data-i="more">나에 대해 알아보기 →</button></a>
+ </div>
+</header>
+
+<section id="about">
+ <h2>ABOUT <span class="purple">ME.</span></h2>
+ <div class="panel">
+  <h3 id="aboutName">나의 이야기</h3>
+  <p id="aboutText">안녕하세요! 저만의 개성과 이야기를 담은 공간입니다. 새로운 것을 배우고 다양한 경험을 쌓으며 성장하고 있습니다.</p>
+ </div>
+</section>
+
+<section id="skills">
+ <h2>MY <span class="purple">INTERESTS.</span></h2>
+ <div class="cards">
+  <div class="card"><h3 class="purple">01. Creative</h3><p data-i="creative">새로운 아이디어와 창의적인 활동을 좋아합니다.</p></div>
+  <div class="card"><h3 class="purple">02. Learning</h3><p data-i="learning">새로운 지식을 배우고 도전하는 것을 즐깁니다.</p></div>
+  <div class="card"><h3 class="purple">03. Lifestyle</h3><p data-i="life">일상의 작은 순간과 다양한 경험을 소중히 생각합니다.</p></div>
+ </div>
+</section>
+
+<section id="files">
+ <h2>MY <span class="purple">FILES.</span></h2>
+ <div class="panel">
+  <h3 data-i="uploadTitle">📁 나의 파일 공유</h3>
+  <p data-i="uploadDesc">파일을 업로드하면 이 홈페이지를 방문한 사람들과 공유할 수 있습니다.</p>
+  <br>
+  <label class="upload" for="fileInput" style="display:block">
+   <div style="font-size:38px">☁️</div>
+   <strong data-i="choose">파일을 선택하거나 여기에 놓으세요</strong>
+   <p class="small" data-i="formats">이미지, PDF, 문서 등 (파일당 최대 10MB)</p>
+  </label>
+  <input id="fileInput" type="file" multiple>
+  <p id="status"></p>
+  <h3 style="margin-top:28px" data-i="listTitle">공유된 파일 목록</h3>
+  <div id="fileList"><p class="small" data-i="loading">파일 목록을 불러오는 중...</p></div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="panel" style="text-align:center">
+  <h2>LET'S <span class="purple">CONNECT.</span></h2>
+  <p data-i="contact">저와 소통하고 싶으신가요?</p>
+  <br><a id="emailLink" href="mailto:hello@example.com"><button>✉ Email</button></a>
+ </div>
+</section>
+
+<footer>© 2026 MY SPACE. ALL RIGHTS RESERVED.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// ====================================
+// 1. 여기에서 내 정보를 수정하세요!
+// ====================================
+const profile={
+ name:"여기에 내 이름 입력",
+ intro:"새로운 도전을 좋아하고 끊임없이 배우며 성장하는 사람입니다.",
+ about:"안녕하세요! 저만의 개성과 이야기를 담은 공간입니다. 새로운 것을 배우고 다양한 경험을 쌓으며 성장하고 있습니다.",
+ email:"hello@example.com"
+};
+
+// ====================================
+// 2. Supabase 설정 (파일 공유 기능)
+// ====================================
+const SUPABASE_URL="여기에_SUPABASE_URL";
+const SUPABASE_KEY="여기에_SUPABASE_ANON_KEY";
+const BUCKET="my-files";
+
+const configured=
+ SUPABASE_URL.startsWith("https://") &&
+ SUPABASE_KEY!=="여기에_SUPABASE_ANON_KEY";
+
+let db=null;
+if(configured){
+ db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+}
+
+document.getElementById("heroName").textContent=profile.name;
+document.getElementById("heroIntro").textContent=profile.intro;
+document.getElementById("aboutName").textContent=profile.name;
+document.getElementById("aboutText").textContent=profile.about;
+document.getElementById("emailLink").href="mailto:"+profile.email;
+
+const translations={
+ ko:{
+ welcome:"WELCOME TO MY WORLD",hello:"안녕하세요,",more:"나에 대해 알아보기 →",
+ creative:"새로운 아이디어와 창의적인 활동을 좋아합니다.",
+ learning:"새로운 지식을 배우고 도전하는 것을 즐깁니다.",
+ life:"일상의 작은 순간과 다양한 경험을 소중히 생각합니다.",
+ uploadTitle:"📁 나의 파일 공유",
+ uploadDesc:"파일을 업로드하면 이 홈페이지를 방문한 사람들과 공유할 수 있습니다.",
+ choose:"파일을 선택하거나 여기에 놓으세요",
+ formats:"이미지, PDF, 문서 등 (파일당 최대 10MB)",
+ listTitle:"공유된 파일 목록",loading:"파일 목록을 불러오는 중...",
+ contact:"저와 소통하고 싶으신가요?",
+ noFiles:"아직 공유된 파일이 없습니다.",
+ setup:"파일 공유를 시작하려면 Supabase 설정이 필요합니다.",
+ uploading:"업로드 중...",success:"업로드 완료!",error:"업로드 실패: ",
+ download:"열기 / 다운로드",size:"파일 크기 초과 (최대 10MB)"
+ },
+ en:{
+ welcome:"WELCOME TO MY WORLD",hello:"Hello,",more:"Discover More →",
+ creative:"I love new ideas and creative activities.",
+ learning:"I enjoy learning new things and taking on challenges.",
+ life:"I value little moments and new experiences.",
+ uploadTitle:"📁 Share My Files",
+ uploadDesc:"Upload files to share them with visitors to this website.",
+ choose:"Choose files or drop them here",
+ formats:"Images, PDF, documents, etc. (Max 10MB per file)",
+ listTitle:"Shared Files",loading:"Loading files...",
+ contact:"Would you like to connect with me?",
+ noFiles:"No shared files yet.",
+ setup:"Supabase setup is required to enable public file sharing.",
+ uploading:"Uploading...",success:"Upload complete!",error:"Upload failed: ",
+ download:"Open / Download",size:"File too large (10MB maximum)"
+ }
+};
+
+function changeLanguage(){
+ const lang=document.getElementById("language").value;
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i]").forEach(el=>{
+  el.textContent=translations[lang][el.dataset.i];
+ });
+ renderFiles();
+}
+
+const input=document.getElementById("fileInput");
+const statusEl=document.getElementById("status");
+const list=document.getElementById("fileList");
+
+input.addEventListener("change",()=>uploadFiles(input.files));
+
+async function uploadFiles(files){
+ if(!files.length)return;
+ if(!db){
+  statusEl.textContent=translations[document.getElementById("language").value].setup;
+  return;
+ }
+ for(const file of files){
+  if(file.size>10*1024*1024){
+   statusEl.textContent=translations[document.getElementById("language").value].size;
+   continue;
+  }
+  statusEl.textContent=translations[document.getElementById("language").value].uploading;
+  const safeName=Date.now()+"-"+crypto.randomUUID()+"-"+file.name.replace(/[^\w.\-가-힣]/g,"_");
+  const {error}=await db.storage.from(BUCKET).upload(safeName,file,{upsert:false});
+  if(error){
+   statusEl.textContent=translations[document.getElementById("language").value].error+error.message;
+  }else{
+   statusEl.textContent=translations[document.getElementById("language").value].success;
+  }
+ }
+ input.value="";
+ await renderFiles();
+}
+
+async function renderFiles(){
+ const lang=document.getElementById("language").value;
+ if(!db){
+  list.innerHTML="<p class='small'>"+translations[lang].setup+"</p>";
+  return;
+ }
+ const {data,error}=await db.storage.from(BUCKET).list("",{
+  limit:100,sortBy:{column:"created_at",order:"desc"}
+ });
+ if(error){
+  list.textContent=error.message;
+  return;
+ }
+ list.replaceChildren();
+ if(!data.length){
+  const p=document.createElement("p");
+  p.className="small";
+  p.textContent=translations[lang].noFiles;
+  list.appendChild(p);
+  return;
+ }
+ data.filter(f=>f.name!=="").forEach(file=>{
+  const {data:urlData}=db.storage.from(BUCKET).getPublicUrl(file.name);
+  const row=document.createElement("div");
+  row.className="file";
+  const name=document.createElement("span");
+  name.textContent=file.name.replace(/^\d+-[0-9a-f-]+-/,"");
+  const link=document.createElement("a");
+  link.href=urlData.publicUrl;
+  link.target="_blank";
+  link.rel="noopener";
+  link.textContent=translations[lang].download;
+  row.append(name,link);
+  list.appendChild(row);
+ });
+}
+changeLanguage();
+</script>
+</body>
+</html>
+
